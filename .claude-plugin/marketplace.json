@@ -1,0 +1,13 @@
+{
+  "name": "build-lab",
+  "description": "Skills for AI Champions in the Build Lab",
+  "owner": { "name": "Ody", "url": "https://github.com/audikhalista" },
+  "plugins": [
+    {
+      "name": "brd-builder",
+      "source": "./",
+      "description": "Drafts a Build Lab BRD by grilling you until every section is clear and measurable.",
+      "version": "1.0.0"
+    }
+  ]
+}

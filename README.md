@@ -8,23 +8,35 @@ The lesson behind it: usage is not impact. A BRD is done when the project is mea
 
 | Path | What it is |
 |---|---|
-| `brd-builder/SKILL.md` | The skill itself |
+| `skills/brd-builder/SKILL.md` | The skill itself |
+| `.claude-plugin/plugin.json` | Plugin manifest for Claude Code |
+| `.claude-plugin/marketplace.json` | Makes this repo its own plugin marketplace (`build-lab`) |
 | `examples/ai-notetaker-brd.md` | An example BRD produced by the skill (AI notetaker for internal syncs) |
 
 ## Install
 
+**Claude Code (plugin, recommended)**
+
+Run these two commands inside Claude Code:
+```
+/plugin marketplace add audikhalista/brd-builder
+/plugin install brd-builder@build-lab
+```
+Then restart Claude Code if it asks. The skill triggers on its own when you ask for a BRD, or you can call it directly with `/brd-builder:brd-builder`.
+
+To get updates later: `/plugin marketplace update build-lab`.
+
 **Claude.ai (web or desktop app)**
-1. Zip the `brd-builder` folder (the zip must contain `brd-builder/SKILL.md`).
+1. Download the `skills/brd-builder` folder and zip it (the zip must contain `brd-builder/SKILL.md`).
 2. Go to Settings > Capabilities > Skills and upload the zip.
 3. Turn the skill on.
 
-**Claude Code**
-Copy the folder into your skills directory:
+**Claude Code without the plugin**
+Copy the skill folder into your skills directory:
 ```bash
 mkdir -p ~/.claude/skills
-cp -r brd-builder ~/.claude/skills/
+cp -r skills/brd-builder ~/.claude/skills/
 ```
-Use `.claude/skills/` inside a project instead to share it with that project only.
 
 ## Use it
 
