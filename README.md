@@ -11,9 +11,16 @@ The lesson behind it: usage is not impact. A BRD is done when the project is mea
 | `skills/brd-builder/SKILL.md` | The skill itself |
 | `.claude-plugin/plugin.json` | Plugin manifest for Claude Code |
 | `.claude-plugin/marketplace.json` | Makes this repo its own plugin marketplace (`build-lab`) |
+| `BOOTSTRAP.md` | Steps Claude follows when you ask it to set you up from this repo |
 | `examples/ai-notetaker-brd.md` | An example BRD produced by the skill (AI notetaker for internal syncs) |
 
 ## Install
+
+**Quickest: let Claude do it.** Paste this into Claude Code:
+
+> Set me up from github.com/audikhalista/brd-builder, follow BOOTSTRAP.md
+
+Or install by hand:
 
 **Claude Code (plugin, recommended)**
 
