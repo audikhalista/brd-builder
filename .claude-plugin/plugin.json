@@ -1,6 +1,6 @@
 {
   "name": "brd-builder",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Drafts a Build Lab BRD for an AI Champion's project by grilling them until every section is clear and measurable.",
   "author": { "name": "Ody", "url": "https://github.com/audikhalista" },
   "repository": "https://github.com/audikhalista/brd-builder",

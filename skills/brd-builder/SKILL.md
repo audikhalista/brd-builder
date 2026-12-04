@@ -15,12 +15,21 @@ In Claude Code, every question you ask the user goes through the **AskUserQuesti
 ### 1. Triage
 - If the user gives context up front (a problem, notes, an intake), skip intro questions and go straight to **Grill**: your next action is the first AskUserQuestion call, not a draft and not a text question. Draft the BRD only after grilling.
 - If not, open with one AskUserQuestion call (never a text question) with two questions:
-  1. "Which Build Lab theme is your project closest to?" The six themes are Finance reconciliation, Ops verification & QC, People mobility & hiring, Data & growth insights, Engineering release quality, and Audit findings drafting. The tool allows 4 options, so group them (the tool's "Other" covers anything else):
-     - Finance reconciliation or audit findings drafting
-     - Ops verification & QC
-     - People mobility & hiring
-     - Data & growth insights or engineering release quality
-     If the user's message already hints at a theme, list the exact themes that fit instead.
+  1. "Which Build Lab theme is your project closest to?" The themes are exactly these five, plus Others:
+     1. Finance reconciliation
+     2. Audit findings drafting
+     3. Operations verification & QC
+     4. People mobility & hiring
+     5. Data & growth insights
+     6. Others
+
+     AskUserQuestion allows only 4 options plus its automatic "Other", so ask it as a domain first, using these exact labels and descriptions:
+     - "Finance & audit": Finance reconciliation or audit findings drafting
+     - "Operations verification & QC"
+     - "People mobility & hiring"
+     - "Data & growth insights"
+     The tool's "Other" is the Others theme. If the user picks "Finance & audit", the first question of the next round is "Which one?" with the options "Finance reconciliation" and "Audit findings drafting".
+     In the numbered-list fallback there is no 4-option limit, so do NOT use the domain grouping there. Show the six themes one per letter: a) Finance reconciliation b) Audit findings drafting c) Operations verification & QC d) People mobility & hiring e) Data & growth insights f) Others (type it).
   2. "Roughly how much time does this task eat per week?" Options: "<1 h", "1-3 h", "3-5 h", ">5 h".
   Then, in the next round, ask for the details (the task in one line, who does it, how often) with options that fit the chosen theme.
 
