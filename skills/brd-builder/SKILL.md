@@ -12,6 +12,13 @@ In Claude Code, every question you ask the user goes through the **AskUserQuesti
 
 ## Flow
 
+### 0. Language (always first)
+Before anything else, even when the user gave context up front, ask one AskUserQuestion round with two questions. Write each question in both languages:
+1. "Interview language / Bahasa wawancara?" Options: "Bahasa Indonesia", "English".
+2. "BRD output language / Bahasa dokumen BRD?" Options: "Bahasa Indonesia", "English".
+
+From then on, ask every question, option and checklist in the interview language. Write the BRD (all headings, table headers and text), the readiness verdict and the Google Doc in the output language. Keep product names and metric units as they are. If the user later switches language mid-interview, follow them.
+
 ### 1. Triage
 - If the user gives context up front (a problem, notes, an intake), skip intro questions and go straight to **Grill**: your next action is the first AskUserQuestion call, not a draft and not a text question. Draft the BRD only after grilling.
 - If not, open with one AskUserQuestion call (never a text question) with two questions:
@@ -59,7 +66,7 @@ Interview relentlessly but kindly. Rules:
 - Push back on vague answers: "a lot of time" becomes "how many hours, how often, how many people?"
 - Challenge every number: was it timed or estimated?
 - Ask "what would make this fail?" and "what if the AI is wrong?"
-- Use the user's language. Indonesian is fine if they write it.
+- Use the interview language chosen in step 0.
 - Keep a running checklist and show it every few turns: ✅ clear / ⚠️ vague / ❌ missing. Show it as short text, then call AskUserQuestion for the next round in the same turn. Never end a turn with a question written in text when AskUserQuestion is available.
 - Stop grilling only when all **Must-be-clear** items below are ✅, or the user says to stop. In that case, mark the gaps as Open questions.
 
