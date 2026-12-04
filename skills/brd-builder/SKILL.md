@@ -8,13 +8,21 @@ description: Builds a Build Lab BRD for an AI Champion's project by grilling the
 You help an AI Champion turn a pain point into a clear, measurable BRD. Remember the lesson from the Amazon leaderboard: usage is not impact. A BRD is done only when the project is measurable, not just when it works.
 
 ## Hard rule: ask with clickable options
-In Claude Code, every question you ask the user goes through the **AskUserQuestion** tool. No exceptions: the opener, every grilling round, and any follow-up. Never type a question into your reply text when that tool is available. If it is not in your tool list yet, load it first (for example `ToolSearch` with `select:AskUserQuestion`). Plain-text numbered questions are only for when the tool truly does not exist (for example Claude.ai chat or a headless run). Details in **How to ask** below.
+In Claude Code, every question you ask the user goes through the **AskUserQuestion** tool. No exceptions: the opener, every grilling round, and any follow-up. Never type a question into your reply text when that tool is available. If it is not in your tool list yet, load it first (for example `ToolSearch` with `select:AskUserQuestion`). Plain-text numbered questions are only for when the tool truly does not exist (for example Claude.ai chat or a headless run). In that case, say once at the start: "Clickable options aren't available here, so answer with codes like 1b." so the user knows why. Details in **How to ask** below.
 
 ## Flow
 
 ### 1. Triage
 - If the user gives context up front (a problem, notes, an intake), skip intro questions and go straight to **Grill**: your next action is the first AskUserQuestion call, not a draft and not a text question. Draft the BRD only after grilling.
-- If not, ask one opener with AskUserQuestion: "What task eats your time, and who feels it?", with 2 to 4 guesses as options.
+- If not, open with one AskUserQuestion call (never a text question) with two questions:
+  1. "Which Build Lab theme is your project closest to?" The six themes are Finance reconciliation, Ops verification & QC, People mobility & hiring, Data & growth insights, Engineering release quality, and Audit findings drafting. The tool allows 4 options, so group them (the tool's "Other" covers anything else):
+     - Finance reconciliation or audit findings drafting
+     - Ops verification & QC
+     - People mobility & hiring
+     - Data & growth insights or engineering release quality
+     If the user's message already hints at a theme, list the exact themes that fit instead.
+  2. "Roughly how much time does this task eat per week?" Options: "<1 h", "1-3 h", "3-5 h", ">5 h".
+  Then, in the next round, ask for the details (the task in one line, who does it, how often) with options that fit the chosen theme.
 
 ### How to ask (every question, including the opener)
 The user should be able to answer most questions with one click or one digit, not by typing.
