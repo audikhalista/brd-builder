@@ -45,6 +45,14 @@ mkdir -p ~/.claude/skills
 cp -r skills/brd-builder ~/.claude/skills/
 ```
 
+## Google Docs (recommended)
+
+The skill saves the finished BRD as a Google Doc. For that, connect Google Drive once:
+- **Claude desktop app:** Settings > Connectors > Google Drive > Connect.
+- **Claude Code:** add the Google Drive connector in your Claude settings (it carries over), or check with `/mcp` that it's connected.
+
+Without it, the skill saves a Markdown file you can upload to Drive and open with Google Docs.
+
 ## Use it
 
 Start a chat and say something like:
@@ -53,4 +61,4 @@ Start a chat and say something like:
 
 If you give context up front, the skill skips the opener and goes straight to grilling. It shows a ✅ / ⚠️ / ❌ checklist as it goes, never invents numbers (it writes `TBD (open question)` instead), and ends with a "Ready for Session 2 / Needs work" verdict.
 
-Ask for a `.docx` at the end if you want a Word version.
+At the end it saves the BRD as a Google Doc and gives you the link.

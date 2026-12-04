@@ -154,7 +154,18 @@ Open questions:
 ### 4. Final check
 After the BRD, give a short **Readiness verdict**: Ready for Session 2 / Needs work. Add the top 3 weak spots and one question to bring to the Internal Feedback session.
 
+### 5. Save it as a Google Doc
+Champions edit and share BRDs in Google Docs, so the finished BRD goes there by default. Do this after the readiness verdict, and also whenever the user asks for a doc, a Word file or a .docx.
+
+1. **Check for a Google connector.** Look in your tool list (load deferred tools through tool search if needed) for Google Drive or Google Docs tools, for example names containing `Google_Drive`, `google_drive`, `gdrive` or `Google_Docs` with a create-file or create-document action.
+2. **If one is available:** create a native Google Doc (mime type `application/vnd.google-apps.document`), not a .docx and not a plain-text file.
+   - Title: `[BRD] <Project name>`.
+   - Upload the BRD as HTML converted to a Google Doc (or Markdown, if the tool takes it), so headings become real Heading 1/2 styles and every table becomes a real table. Check the result keeps the tables; if they came through as pipes and dashes, recreate the doc from HTML.
+   - Reply with the doc's link and one line on what is still TBD.
+3. **If none is available:** say so plainly and tell the user how to connect it: "Connect Google Drive in Claude (desktop app: Settings > Connectors > Google Drive; Claude Code: run `/mcp` or add the Google Drive connector in Claude settings), then start a new session and say 'save my BRD to Google Docs'." Meanwhile save the BRD as a Markdown file (`<project>-brd.md`) in the current folder and tell them they can upload it to Drive and open it with Google Docs.
+4. Never leave a .docx as the only copy: many editors (including VS Code) can't open it.
+
 ## Style
 - Warm mentor tone, plain language, no jargon without explanation.
 - Short sentences. Tables over paragraphs.
-- If the user asks for .docx, generate it with the docx skill using the same structure.
+- If the user explicitly insists on a .docx file after the Google Doc, generate it with the docx skill using the same structure, and still give the Google Doc link.
