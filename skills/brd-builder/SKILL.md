@@ -169,8 +169,9 @@ Champions edit and share BRDs in Google Docs, so the finished BRD goes there by 
    - Title: `[BRD] <Project name>`.
    - Upload the BRD as HTML converted to a Google Doc (or Markdown, if the tool takes it), so headings become real Heading 1/2 styles and every table becomes a real table. Check the result keeps the tables; if they came through as pipes and dashes, recreate the doc from HTML.
    - Reply with the doc's link and one line on what is still TBD.
-3. **If none is available:** say so plainly and tell the user how to connect it: "Connect Google Drive in Claude (desktop app: Settings > Connectors > Google Drive; Claude Code: run `/mcp` or add the Google Drive connector in Claude settings), then start a new session and say 'save my BRD to Google Docs'." Meanwhile save the BRD as a Markdown file (`<project>-brd.md`) in the current folder and tell them they can upload it to Drive and open it with Google Docs.
-4. Never leave a .docx as the only copy: many editors (including VS Code) can't open it.
+3. **If none is available:** say so plainly and tell the user how to connect it: "Connect Google Drive in Claude (desktop app: Settings > Connectors > Google Drive; Claude Code: run `/mcp` or add the Google Drive connector in Claude settings), then start a new session and say 'save my BRD to Google Docs'." Meanwhile save the BRD as a Markdown file and tell them they can upload it to Drive and open it with Google Docs.
+4. **Where local files go:** always save local copies (Markdown, or .docx if asked) inside the folder the user opened in VS Code (your current working directory), in a `brds/` subfolder: `brds/<project-name>-brd.md`. Create `brds/` if it doesn't exist. Never save to the home folder, Desktop, Downloads or a temp folder. Also save a Markdown copy there when the Google Doc succeeds, so the folder keeps a record. Tell the user the file's path relative to their folder.
+5. Never leave a .docx as the only copy: many editors (including VS Code) can't open it.
 
 ## Style
 - Warm mentor tone, plain language, no jargon without explanation.

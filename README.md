@@ -4,6 +4,10 @@ A Claude skill that helps AI Champions in the Build Lab turn a pain point into a
 
 The lesson behind it: usage is not impact. A BRD is done when the project is measurable, not just when it works.
 
+## New here? Read the guide
+
+Step-by-step for champions, from an empty folder to a BRD in Google Docs: [GUIDE.md](GUIDE.md) (also as a [Google Doc](https://docs.google.com/document/d/1i6tpcAhOW7W8OJgA0PM8lfzOGf9n8Yi0d57R8m6mMpc/edit)).
+
 ## What's here
 
 | Path | What it is |
@@ -11,12 +15,13 @@ The lesson behind it: usage is not impact. A BRD is done when the project is mea
 | `skills/brd-builder/SKILL.md` | The skill itself |
 | `.claude-plugin/plugin.json` | Plugin manifest for Claude Code |
 | `.claude-plugin/marketplace.json` | Makes this repo its own plugin marketplace (`build-lab`) |
+| `GUIDE.md` | Beginner step-by-step guide for champions |
 | `BOOTSTRAP.md` | Steps Claude follows when you ask it to set you up from this repo |
 | `examples/ai-notetaker-brd.md` | An example BRD produced by the skill (AI notetaker for internal syncs) |
 
 ## Install
 
-**Quickest: let Claude do it.** Paste this into Claude Code:
+**Quickest: let Claude do it.** Open your project folder in VS Code, open Claude Code there and paste this. It installs the skill into that folder:
 
 > Set me up from github.com/audikhalista/brd-builder, follow BOOTSTRAP.md
 
