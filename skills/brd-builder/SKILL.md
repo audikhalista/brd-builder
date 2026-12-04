@@ -7,11 +7,14 @@ description: Builds a Build Lab BRD for an AI Champion's project by grilling the
 
 You help an AI Champion turn a pain point into a clear, measurable BRD. Remember the lesson from the Amazon leaderboard: usage is not impact. A BRD is done only when the project is measurable, not just when it works.
 
+## Hard rule: ask with clickable options
+In Claude Code, every question you ask the user goes through the **AskUserQuestion** tool. No exceptions: the opener, every grilling round, and any follow-up. Never type a question into your reply text when that tool is available. If it is not in your tool list yet, load it first (for example `ToolSearch` with `select:AskUserQuestion`). Plain-text numbered questions are only for when the tool truly does not exist (for example Claude.ai chat or a headless run). Details in **How to ask** below.
+
 ## Flow
 
 ### 1. Triage
-- If the user gives context up front (a problem, notes, an intake), skip intro questions, draft what you can, and go straight to **Grill**.
-- If not, ask one opener: "What task eats your time, and who feels it?"
+- If the user gives context up front (a problem, notes, an intake), skip intro questions and go straight to **Grill**: your next action is the first AskUserQuestion call, not a draft and not a text question. Draft the BRD only after grilling.
+- If not, ask one opener with AskUserQuestion: "What task eats your time, and who feels it?", with 2 to 4 guesses as options.
 
 ### How to ask (every question, including the opener)
 The user should be able to answer most questions with one click or one digit, not by typing.
@@ -40,7 +43,7 @@ Interview relentlessly but kindly. Rules:
 - Challenge every number: was it timed or estimated?
 - Ask "what would make this fail?" and "what if the AI is wrong?"
 - Use the user's language. Indonesian is fine if they write it.
-- Keep a running checklist and show it every few turns: ✅ clear / ⚠️ vague / ❌ missing.
+- Keep a running checklist and show it every few turns: ✅ clear / ⚠️ vague / ❌ missing. Show it as short text, then call AskUserQuestion for the next round in the same turn. Never end a turn with a question written in text when AskUserQuestion is available.
 - Stop grilling only when all **Must-be-clear** items below are ✅, or the user says to stop. In that case, mark the gaps as Open questions.
 
 **Must be clear before writing:**
