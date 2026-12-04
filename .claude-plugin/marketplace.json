@@ -7,7 +7,7 @@
       "name": "brd-builder",
       "source": "./",
       "description": "Drafts a Build Lab BRD by grilling you until every section is clear and measurable.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
